@@ -3,8 +3,6 @@ package fr.eni.ludotheque.bo;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.UUID;
-
 @Data
 @NoArgsConstructor
 @RequiredArgsConstructor
@@ -29,5 +27,8 @@ public class Client {
 
     @Column( length = 15)
     private String noTelephone;
+
+    @OneToOne(cascade = CascadeType.PERSIST)
+    private Adresse adresse;
 
 }
