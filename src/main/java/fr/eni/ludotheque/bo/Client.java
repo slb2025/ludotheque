@@ -1,24 +1,33 @@
 package fr.eni.ludotheque.bo;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NonNull;
+import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.UUID;
 
 @Data
+@NoArgsConstructor
+@RequiredArgsConstructor
 @Entity
+@Table(name = "CLIENTS")
 public class Client {
-    @Id
     // on met Integer qui est une primitive pour pouvoir gérer les Null
     // objectif de UUID : ne pas pouvoir supprimer le n° suivant
+    @Id
     @EqualsAndHashCode.Exclude
-    private UUID noClient;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Integer noClient;
+
+    @Column(nullable = false, length = 100)
     @NonNull private String nom;
+
+    @Column(nullable = false, length = 100)
     @NonNull private String prenom;
+
+    @Column(nullable = false, length = 100, unique = true)
     @NonNull private String email;
+
+    @Column( length = 15)
     private String noTelephone;
-    @NonNull private String adresse;
+
 }
