@@ -20,11 +20,11 @@ public class ClientsRepositoryTest {
 
     @Test
     @DisplayName("Ajout d'un client en DB - cas passant")
-    //@Transactional
+    @Transactional
     void ajoutClientEtAdresse() {
         //AAA
         //Arrange
-        Client client = new Client("bob", "dupont", "bob.dupont@eni.fr");
+    Client client = new Client("bob", "dupont", "bob.dupont@eni.fr");
         client.setNoTelephone("0123456789");
         Adresse adresse = new Adresse ("30 rue Jarkarta", 555, "Indonésie");
 

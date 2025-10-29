@@ -13,7 +13,7 @@ public class Client {
     // objectif de UUID : ne pas pouvoir supprimer le n° suivant
     @Id
     @EqualsAndHashCode.Exclude
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer noClient;
 
     @Column(nullable = false, length = 100)
