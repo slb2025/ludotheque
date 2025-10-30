@@ -8,7 +8,6 @@ public record ClientDto(
         String noTelephone,
         String rue,
         String codePostal,
-        String ville)
-{
+        String ville) {
 
 }

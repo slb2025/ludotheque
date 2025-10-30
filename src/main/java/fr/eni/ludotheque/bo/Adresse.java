@@ -7,6 +7,7 @@ import lombok.*;
 @Data
 @NoArgsConstructor
 @RequiredArgsConstructor
+@Table (name="ADRESSES")
 
 public class Adresse {
     @Id
@@ -18,13 +19,11 @@ public class Adresse {
     @NonNull private String rue;
 
     @Column(nullable = false)
-    @NonNull private Integer codePostal;
+    @NonNull private String codePostal;
 
     @Column(nullable = false, length = 100)
     @NonNull private String ville;
 
-    @OneToOne(mappedBy = "adresse")
-    private Client client;
 }
 
 

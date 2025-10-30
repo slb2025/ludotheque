@@ -9,8 +9,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.util.Optional;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
@@ -24,26 +22,23 @@ public class ClientsRepositoryTest {
     void ajoutClientEtAdresse() {
         //AAA
         //Arrange
-    Client client = new Client("bob", "dupont", "bob.dupont@eni.fr");
-        client.setNoTelephone("0123456789");
-        Adresse adresse = new Adresse ("30 rue Jarkarta", 555, "Indonésie");
+        Client client = new Client("Stiller", "Ben", "ben.stiller@eni.fr");
+        client.setNoTelephone("0101010101");
+        Adresse adresse = new Adresse ("30 rue Jarkarta", "555", "Indonésie");
 
-        client.setAdresse(adresse);
-        adresse.setClient(client);
         //Act
-        Client newClient = clientsRepository.save(client);
+        client.setAdresse(adresse);
+        Client clientBDD = clientsRepository.save(client);
 
         //Assert
-        assertNotNull(newClient);
-        assertNotNull(newClient.getNoClient());
-        assertEquals(client.getNom(), newClient.getNom());
-        clientsRepository.flush();
-
-        Optional<Client> searchClientOpt = clientsRepository.findById(newClient.getNoClient());
-
-        assertTrue(searchClientOpt.isPresent());
-
-        assertEquals(client, searchClientOpt.get());
+        assertNotNull(clientBDD);
+        assertNotNull(clientBDD.getNoClient());
+        assertEquals(client.getNom(), clientBDD.getNom());
+        assertEquals("Ben", clientBDD.getPrenom());
+        assertEquals("ben.stiller@eni.fr", clientBDD.getEmail());
+        assertEquals("0101010101", clientBDD.getNoTelephone());
+        assertNotNull(clientBDD.getAdresse().getNoAdresse());
+        assertEquals(adresse, clientBDD.getAdresse());
 
     }
 }

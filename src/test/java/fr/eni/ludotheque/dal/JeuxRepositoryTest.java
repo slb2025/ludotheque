@@ -8,11 +8,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.math.BigDecimal;
-import java.util.Optional;
+import static org.assertj.core.api.Assertions.assertThat;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest
 public class JeuxRepositoryTest {
@@ -21,29 +18,29 @@ public class JeuxRepositoryTest {
 
     @Test
     @DisplayName("Test création d'un jeu en DB - cas passant")
-    //@Transactional
+    @Transactional
 
-    void AjoutJeuAvecGenreExistant() {
+    public void AjoutJeuAvecGenreExistant() {
         // Arrange
-        Genre strategyGenre = new Genre("Stratégie");
-        Genre savedGenre = genresRepository.save(strategyGenre);
-
-        Jeu jeu = new Jeu("1231231231231", "Caelus", "jeu de stratégie sur plateau", new BigDecimal(12.00), savedGenre);
+        Jeu jeu = new Jeu("SkyJo", "refSkyJo", 5.6f );
+        jeu.setAgeMin(8);
+        jeu.setDescription("Descr skyjo");
+        jeu.addGenre(new Genre(1, "Stratégie"));
+        jeu.addGenre(new Genre(2, "Famille"));
 
         // Act
-        Jeu newJeu = jeuxRepository.save(jeu);
+        Jeu jeuActual = jeuxRepository.save(jeu);
 
         // Assert
-        assertNotNull(newJeu);
-        assertNotNull(newJeu.getId());
-        assertEquals(jeu.getReference(), newJeu.getReference());
-        jeuxRepository.flush();
+        Jeu jeuBD = jeuxRepository.findById(jeuActual.getNoJeu()).orElse(null);
+        assertThat(jeuBD).isNotNull();
+        assertThat(jeuBD.getNoJeu()).isNotNull  ();
+        assertThat(jeuBD.getTitre()).isEqualTo(jeu.getTitre());
+        assertThat(jeuBD.getDescription()).isEqualTo(jeu.getDescription());
+        assertThat(jeuBD.getAgeMin()).isEqualTo(jeu.getAgeMin());
+        assertThat(jeuBD.getGenres()).hasSize(2);
+        assertThat(jeuBD.getReference()).isEqualTo(jeu.getReference());
 
-        Optional<Jeu> searchJeuOpt = jeuxRepository.findById(newJeu.getId());
-
-        assertTrue(searchJeuOpt.isPresent());
-
-        assertEquals(jeu, searchJeuOpt.get());
     }
 
 }

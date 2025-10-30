@@ -7,15 +7,15 @@ import lombok.*;
 @NoArgsConstructor
 @RequiredArgsConstructor
 @Entity
-@Table
+@Table (name="GENRES")
 
 public class Genre {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    @NonNull private Integer noGenre;
 
     @Column(nullable = false, length = 100)
     @NonNull
-    private String nom;
+    private String libelle;
 }
